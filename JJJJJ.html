@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>MRDBTU Smart Campus Assistant</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f2f5;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        #chatbox {
+            width: 100%;
+            max-width: 600px;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .message {
+            margin: 10px 0;
+        }
+
+        .user {
+            text-align: right;
+            color: #2980b9;
+        }
+
+        .bot {
+            text-align: left;
+            color: #27ae60;
+        }
+
+        input[type="text"] {
+            width: 80%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 10px 15px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #2980b9;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🤖 MRDBTU Smart Campus Assistant</h1>
+    <div id="chatbox">
+        <div class="message bot">Hi! I'm your campus assistant. Ask me about schedules, facilities, dining, library, or
+            admin procedures.</div>
+    </div>
+
+    <div style="text-align:center; margin-top: 20px;">
+        <input type="text" id="userInput" placeholder="Type your question..." />
+        <button onclick="handleInput()">Send</button>
+    </div>
+
+    <script>
+        function handleInput() {
+            const input = document.getElementById('userInput').value.trim();
+            if (!input) return;
+
+            const chatbox = document.getElementById('chatbox');
+            const userMsg = document.createElement('div');
+            userMsg.className = 'message user';
+            userMsg.textContent = input;
+            chatbox.appendChild(userMsg);
+
+            const botMsg = document.createElement('div');
+            botMsg.className = 'message bot';
+            botMsg.textContent = getBotResponse(input.toLowerCase());
+            chatbox.appendChild(botMsg);
+
+            document.getElementById('userInput').value = '';
+            chatbox.scrollTop = chatbox.scrollHeight;
+        }
+
+        function getBotResponse(msg) {
+            if (msg.includes("schedule")) {
+                return "Class schedules are available on the student portal. Login with your MRDBTU ID to view your timetable.";
+            } else if (msg.includes("library")) {
+                return "The MRDBTU library is open from 9 AM to 6 PM. You can borrow up to 3 books for 14 days.";
+            } else if (msg.includes("dining") || msg.includes("canteen")) {
+                return "The campus dining hall serves breakfast, lunch, and snacks. Open from 8 AM to 8 PM.";
+            } else if (msg.includes("facilities")) {
+                return "MRDBTU offers smart classrooms, Wi-Fi campus, seminar halls, and a digital library.";
+            } else if (msg.includes("admin") || msg.includes("procedure")) {
+                return "For administrative tasks like fee payment or certificates, visit the Admin Block or use the online portal.";
+            } else {
+                return "Sorry, I didn't understand that. Try asking about schedules, library, dining, or facilities.";
+            }
+        }
+    </script>
+
+</body>
+
+</html>
